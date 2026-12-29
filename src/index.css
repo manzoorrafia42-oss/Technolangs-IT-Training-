@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-royal-950: #060d21;
+  --color-royal-900: #0b1f5c;
+  --color-royal-800: #132d7a;
+  --color-royal-700: #1d3f9e;
+  --color-periwinkle-600: #4e5ee0;
+  --color-periwinkle-500: #6e7ff3;
+  --color-periwinkle-400: #8e9bf7;
+  --color-periwinkle-200: #d8dff9;
+  --color-periwinkle-100: #e8ecf9;
+  --color-canvas: #eceef8;
+  --color-blush: #fad1da;
+  --color-blush-accent: #e05770;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+    color: #0b1f5c;
+    background-color: #eceef8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6e7ff3;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft elevated card matching crisp lavender-white reference */
+.card-soft {
+  background-color: #ffffff;
+  border: 1px solid #e1e6f5;
+  box-shadow: 0 6px 24px rgba(11, 31, 92, 0.055);
+}
+
+.card-soft-hover {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-soft-hover:hover {
+  border-color: #b7c3f4;
+  box-shadow: 0 12px 30px rgba(11, 31, 92, 0.09);
+  transform: translateY(-2px);
+}
+
+/* Smooth reveal helper honoring prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-ready.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-ready {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Subtle architectural grid overlays */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(11, 31, 92, 0.38) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* Nav underline hover */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #6e7ff3;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+  transform: scaleX(1);
+}
